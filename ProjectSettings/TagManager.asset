@@ -6,6 +6,8 @@ TagManager:
   tags:
   - borde
   - ball
+  - GoalZone1
+  - GoalZone2
   layers:
   - Default
   - TransparentFX
