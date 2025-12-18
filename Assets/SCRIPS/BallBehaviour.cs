@@ -12,6 +12,10 @@ public class BallBehaviour : MonoBehaviour
 
 
     Vector3 ballOrigin;
+
+    //[SerializeField]
+    //ScoreManager scoreManager;    //Segunda manera sin utilizar el singelton
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -38,13 +42,24 @@ public class BallBehaviour : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        transform.position += direction.normalized * Time.deltaTime * speedBall; //El normalized es para que la bola se mueva siempre a unidad a 1 
+        transform.position += direction.normalized * Time.deltaTime * speedBall;
+
+        if (speedBall >= 10)
+        {
+            speedBall = 10;
+        }
+        
+        
+        
+        //El normalized es para que la bola se mueva siempre a unidad a 1 
     }                                                                            //y asi evitar errores de que si va en diagonal vaya mas rapido (porque suma 1 + 1 = 2).
     private void OnCollisionEnter(Collision other)
     {
         if (other.gameObject.CompareTag("Player"))
         {
             direction.x = -direction.x;
+            speedBall = speedBall + 1f;
+
         }
 
         else if (other.gameObject.CompareTag("borde")) //Solo el ultimo else sera sin el if, el resto sera else if.
@@ -56,6 +71,23 @@ public class BallBehaviour : MonoBehaviour
     private void OnTriggerEnter(Collider other)
     {
         transform.position = ballOrigin;
+        
         SetBallDirection();
+
+        if (other.CompareTag("GoalZone2"))
+        {
+            //scoreManager.GoalPlayerOne(); 
+            speedBall = 2.5f;
+            ScoreManager.instance.GoalPlayerOne();
+        }
+        else if (other.CompareTag("GoalZone1"))
+        {
+            //scoreManager.GoalPlayerTwo();
+            speedBall = 2.5f;
+            ScoreManager.instance.GoalPlayerTwo();
+        }
+
+
+       
     }
 }
